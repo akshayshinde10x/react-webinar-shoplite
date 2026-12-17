@@ -4,7 +4,7 @@ import Loader from '../components/Loader'
 import ErrorMessage from '../components/ErrorMessage'
 import { getProduct } from '../services/productService'
 
-function ProductDetailPage() {
+function ProductDetailPage({ onAddToCart }) {
   const { id } = useParams()
   const [product, setProduct] = useState(null)
   const [error, setError] = useState(null)
@@ -29,6 +29,12 @@ function ProductDetailPage() {
           <h2 className="text-3xl font-bold mt-2">{product.title}</h2>
           <p className="text-3xl font-bold text-blue-600 mt-4">${product.price}</p>
           <p className="text-slate-600 mt-6 leading-relaxed">{product.description}</p>
+          <button
+            onClick={onAddToCart}
+            className="mt-8 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg px-8 py-3 transition"
+          >
+            Add to cart
+          </button>
         </div>
       </div>
     </main>

@@ -5,7 +5,7 @@ import Loader from '../components/Loader'
 import ErrorMessage from '../components/ErrorMessage'
 import { getProducts } from '../services/productService'
 
-function HomePage() {
+function HomePage({ onAddToCart }) {
   const [products, setProducts] = useState([])
   const [search, setSearch] = useState('')
   const [loading, setLoading] = useState(true)
@@ -35,7 +35,7 @@ function HomePage() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {filtered.map((p) => (
-          <ProductCard key={p.id} {...p} />
+          <ProductCard key={p.id} {...p} onAddToCart={onAddToCart} />
         ))}
       </div>
     </main>
